@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The camera, for Find Your Device's front/back photo of a lost phone
+     when its owner asks (the user asked, 2026-11-11). An app takes CAMERA
+     by depending on this package (as it takes the no-screen capture,
+     QuietCamera); the camera is not required, so a phone without one still
+     installs. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
+</manifest>

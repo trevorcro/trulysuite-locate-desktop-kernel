@@ -1,0 +1,50 @@
+name: truly_locate_remote_record
+description: "Find Your Device's remote photos and listening, the answering side (the user asked, 2026-11-16: out of truly_find_device into its own package): a lost phone takes a front or back camera photo, or records 15-second microphone clips for up to 5 minutes, when its owner asks; never covert. CAMERA and RECORD_AUDIO come with it; an app opts in by depending on it and calling LocateRemoteRecord.install() (Truly Locate)."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.5
+  # The multipart uploads of a photo and of each clip.
+  http: ^1.2.0
+  truly_api_client:
+    path: ../truly_api_client
+  # The navigator (the capture's context, the word at the top) and the
+  # password asked before a switch goes off.
+  truly_account:
+    path: ../truly_account
+  # FindAnswerer, the hook it fills, and the command names.
+  truly_find_device:
+    path: ../truly_find_device
+  # The notice left on the phone each time a photo is taken.
+  truly_notifications:
+    path: ../truly_notifications
+  # Whether CAMERA / RECORD_AUDIO are granted.
+  truly_permissions:
+    path: ../truly_permissions
+  # The no-screen front/back photo. CAMERA comes with it.
+  truly_quiet_camera:
+    path: ../truly_quiet_camera
+  # The no-screen microphone clips. RECORD_AUDIO comes with it.
+  truly_quiet_mic:
+    path: ../truly_quiet_mic
+  truly_ui:
+    path: ../truly_ui
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  # The push that wakes a closed phone to photograph or record
+  # (RemoteRecordPushReceiver, FindCaptureActivity) and the recording notice.
+  plugin:
+    platforms:
+      android:
+        package: com.trulysuite.truly_locate_remote_record
+        pluginClass: TrulyLocateRemoteRecordPlugin

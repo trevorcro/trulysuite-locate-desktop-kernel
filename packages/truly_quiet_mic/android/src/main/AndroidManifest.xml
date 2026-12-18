@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The microphone, for Find Your Device's "Listen to your microphone" of a
+     lost phone when its owner asks (the user asked, 2026-11-11). An app takes
+     RECORD_AUDIO by depending on this package (as it takes the no-screen
+     recorder, QuietMic); the microphone is not required, so a phone without
+     one still installs. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+</manifest>

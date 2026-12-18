@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Allow all the time" (the user asked, 2026-11-09: Find Your Device's
+     lost phone says where it is with the app closed). Google Play reviews
+     this permission per app: an app that depends on this package declares
+     it, and must have Play's background-location declaration approved. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+</manifest>

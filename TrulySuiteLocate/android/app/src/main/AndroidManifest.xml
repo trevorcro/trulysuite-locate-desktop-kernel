@@ -1,0 +1,69 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Truly Locate (the user asked, 2026-11-09): only the profile and
+         Find Your Device. Its permissions are its packages': the internet
+         (truly_api_client), notifications and push (truly_notifications),
+         the ring's (truly_find_device), and "Allow all the time"
+         (truly_location_always). Location itself is declared here, as
+         Truly One declares it: truly_map's geolocator brings none. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- No permissions shared with the other Truly apps (as every Truly app
+         since 2026-10-29): an app declaring the same permission as one
+         signed otherwise could not be installed beside it. -->
+    <permission android:name="com.trulysuite.permission.TRULY_NOTICES" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.TRULY_NOTICES" tools:node="remove" />
+    <permission android:name="org.unifiedhub.permission.SHARED_SIGN_IN" tools:node="remove" />
+    <uses-permission android:name="org.unifiedhub.permission.SHARED_SIGN_IN" tools:node="remove" />
+    <permission android:name="com.trulysuite.permission.CALL_EVENTS" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.CALL_EVENTS" tools:node="remove" />
+    <permission android:name="com.trulysuite.permission.SEND_AUTO_REPLY" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.SEND_AUTO_REPLY" tools:node="remove" />
+    <application
+        android:label="Truly Locate"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+        <!-- The shared providers answer no other app (2026-11-13, the Play
+             audit, as the Phone and Contacts since 2026-10-29): the
+             permissions that guarded them are removed above, so exported any
+             app could declare one itself and read them; the sign-in one gives
+             the account's user id and key. This app still uses them itself. -->
+        <provider android:name="org.unifiedhub.truly_account.SharedSignInProvider" android:exported="false" tools:replace="android:exported" />
+        <provider android:name="org.unifiedhub.truly_notices.TrulyNoticesProvider" android:exported="false" tools:replace="android:exported" />
+    </application>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Directions open in the maps app (url_launcher). -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+</manifest>

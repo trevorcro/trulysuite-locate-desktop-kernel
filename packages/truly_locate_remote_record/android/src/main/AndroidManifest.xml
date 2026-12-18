@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Find Your Device's remote photos and listening (moved out of
+     truly_find_device, the user asked 2026-11-16): an app that depends on
+     truly_locate_remote_record takes these with it; one that does not never
+     has them. CAMERA comes from truly_quiet_camera and RECORD_AUDIO from
+     truly_quiet_mic, which this package depends on. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- The page that brings a closed phone's app up over the lock screen to
+         photograph or record. -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application>
+        <!-- Beside firebase_messaging's and truly_find_device's own: a photo
+             or listen find wakes the app (no Dart). -->
+        <receiver
+            android:name="com.trulysuite.truly_locate_remote_record.RemoteRecordPushReceiver"
+            android:exported="true"
+            android:permission="com.google.android.c2dm.permission.SEND">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+            </intent-filter>
+        </receiver>
+        <!-- Brings the app up over the lock screen so a closed phone can take a
+             photo or record its microphone when its owner asks (the camera and
+             the recorder cannot run from a push's background isolate). -->
+        <activity
+            android:name="com.trulysuite.truly_locate_remote_record.FindCaptureActivity"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:excludeFromRecents="true"
+            android:taskAffinity="${applicationId}.findcapture"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            tools:targetApi="27" />
+    </application>
+</manifest>

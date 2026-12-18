@@ -1,0 +1,26 @@
+name: truly_quiet_camera
+description: "One still from the front or back camera with no preview on the screen (the user asked, 2026-11-11, for Find Your Device: a lost phone photographs with its front or back camera when its owner asks). The same no-screen capture Truly One's instant selfie uses, on its own so an app without the chat (Truly Locate) can take a photo too. QuietCamera.take(back:); CAMERA comes from this package's manifest and the camera plugin. No UI."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The same camera plugin truly_selfie's no-screen selfie uses.
+  camera: ^0.11.0
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  # The CAMERA permission (android/); the plugin class does nothing, the
+  # capture is Dart (QuietCamera).
+  plugin:
+    platforms:
+      android:
+        package: com.trulysuite.truly_quiet_camera
+        pluginClass: TrulyQuietCameraPlugin

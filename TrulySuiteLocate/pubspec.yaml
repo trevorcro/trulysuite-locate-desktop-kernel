@@ -1,0 +1,89 @@
+name: truly_suite_locate
+description: "Truly Locate: find your lost phone (the user asked, 2026-11-09: \"a separate stand alone app - Truly Locate - all this standalone app will have is the user's profile and the find device screen\"). A Truly One account, its profile, and Find Your Device: where your devices are, and a lost phone rung at full volume."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Everything the app is: the account and its profile, Find Your Device,
+  # push (to be rung with the app closed), and the shared look.
+  truly_api_client:
+    path: ../packages/truly_api_client
+  truly_account:
+    path: ../packages/truly_account
+  truly_profile:
+    path: ../packages/truly_profile
+  # Its own devices can cancel a password reset with trusted friends.
+  truly_trusted_friends:
+    path: ../packages/truly_trusted_friends
+  truly_find_device:
+    path: ../packages/truly_find_device
+  # A lost phone's front/back photo and microphone listening, answered here
+  # (the user asked, 2026-11-16: its own package). CAMERA and RECORD_AUDIO
+  # come with it.
+  truly_locate_remote_record:
+    path: ../packages/truly_locate_remote_record
+  # The settings page's permissions card (camera, location, notifications).
+  truly_permissions:
+    path: ../packages/truly_permissions
+  # The silent ping from your other devices, answered (2026-11-10).
+  truly_silent_ping:
+    path: ../packages/truly_silent_ping
+  # "Share battery with yourself" (2026-11-10).
+  truly_battery:
+    path: ../packages/truly_battery
+  # "Allow all the time": finding the phone is this app's whole point, the
+  # strongest case Google Play's background-location review can be given.
+  truly_location_always:
+    path: ../packages/truly_location_always
+  truly_notifications:
+    path: ../packages/truly_notifications
+  truly_notices:
+    path: ../packages/truly_notices
+  truly_ui:
+    path: ../packages/truly_ui
+  # Opened with its own notifications still up: the window that shows them
+  # and takes them (and the Home Screen's badge) away (2026-11-22).
+  truly_unseen_notifications:
+    path: ../packages/truly_unseen_notifications
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  # The launcher icons (branding/truly-suite-icons/make_icons.js draws them).
+  flutter_launcher_icons: ^0.14.4
+  # The store screens' view and folders, phone or tablet (tool/).
+  truly_store_screens:
+    path: ../packages/truly_store_screens
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+  android: true
+  adaptive_icon_background: "assets/icon/app_icon_background.png"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 24
+  # The Windows exe (trulysuite.com, the user asked, 2026-11-14).
+  windows:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    icon_size: 256
+  # The iPhone's (2026-12-14); Apple refuses an icon with transparency.
+  ios: true
+  remove_alpha_ios: true
+  # The web app's icons and favicon (trulysuite.com/locate/, 2026-11-10).
+  web:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    background_color: "#0D1B2A"
+    theme_color: "#0D1B2A"

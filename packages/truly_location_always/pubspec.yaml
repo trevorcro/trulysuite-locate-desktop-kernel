@@ -1,0 +1,27 @@
+name: truly_location_always
+description: "Location \"Allow all the time\" (ACCESS_BACKGROUND_LOCATION), on its own (the user asked, 2026-11-09, for Find Your Device: a lost phone says where it is with the app closed). Its own package because Google Play reviews this permission app by app: an app takes it by depending on this, and drops it by not. LocationAlways.allowed / ask; the location permission itself stays truly_map's."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The same geolocator truly_map asks with.
+  geolocator: ^14.0.2
+  truly_map:
+    path: ../truly_map
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  # Only the manifest's permission (android/); the plugin class does nothing.
+  plugin:
+    platforms:
+      android:
+        package: com.trulysuite.truly_location_always
+        pluginClass: TrulyLocationAlwaysPlugin
