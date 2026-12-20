@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Truly Suite Locate</string>
+	<string>Phone Finder by Truly Suite</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -27,7 +27,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Show where this phone is, so you can find it if it is lost.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Lets you find this iPhone if it is lost, even when Truly Locate is closed.</string>
+	<string>Lets you find this iPhone if it is lost, even when Phone Finder is closed.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>If you turn it on, a lost phone can take a front or back photo for you, its owner. Off until you choose it.</string>
 	<key>NSMicrophoneUsageDescription</key>

@@ -39,7 +39,7 @@ class TrulyLocateRemoteRecordPlugin : FlutterPlugin {
                         recordingNotice(
                             context,
                             call.argument<Boolean>("on") == true,
-                            call.argument<String>("app") ?: "Truly Locate",
+                            call.argument<String>("app") ?: "Phone Finder by Truly Suite",
                         )
                         result.success(null)
                     }
