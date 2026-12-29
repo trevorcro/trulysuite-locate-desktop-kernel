@@ -1620,6 +1620,13 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  truly_web_auth:
+    dependency: transitive
+    description:
+      path: "../packages/truly_web_auth"
+      relative: true
+    source: path
+    version: "0.1.0"
   typed_data:
     dependency: transitive
     description:
